@@ -39,7 +39,7 @@ Use your repo's path instead of `github.com/project/repo`.
 
 ### Config directives
 
-1. `project-path` - needed for projects with the primary module path on a custom domain, e.g. `k8s.io/kubernetes`. We try to auto-detect it with the `go.mod` file and looking for import aliases. But if we fail to detect it you can set it by the `project-path` directive.
+1. `project-path` - needed for projects with the primary module path on a custom domain, e.g. `k8s.io/kubernetes`. We try to auto-detect it with the `go.mod` file and looking for import aliases. But if we fail to detect it you can set it by the `project-path` directive. Setting this directive often can be useful when you connect forked repos to GolangCI to properly set the project path to the parent repository.
 2. `golangci-lint-version`: set golangci-lint version to use. The default value is `1.12.x` - it means that we use the latest patch version in `1.12`. You can set values like `1.12.1`, `1.11.x`. It's recommended to set the value to the version you use in CI and locally: otherwise there can be a mismatch between versions: e.g. you can see new issues in https://golangci.com.
 3. `prepare`: the list of shell commands to execute for the project preparation: dependencies fetching, running code generation, etc. Without this directive we try to fetch dependencies:
   - if the repo has non-empty `vendor` dir we do nothing

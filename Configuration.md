@@ -10,7 +10,9 @@ A config file controls:
 
 The description of this part of configuration can be found in [golangci-lint doc](https://github.com/golangci/golangci-lint#config-file)
 
-## Service configuration
+## Service configuration [Beta]
+
+This section is used only for selected repositories during beta testing.
 
 The service section isn't required in `.golangci.yml` config file, use it only if https://golangci.com can't analyze your repo by default.
 

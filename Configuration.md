@@ -1,0 +1,42 @@
+# Configuration
+
+An analysis run in https://golangci.com can be configured by `.golangci.(yml|toml|json)` file. We will use the `yaml` format for examples.
+
+A config file controls:
+1. how [golangci-lint](https://github.com/golangci/golangci-lint) is run: which linters are enabled, which issues to skip, etc. 
+2. https://golangci.com service work: how to fetch dependencies and prepare the environment, which version of golangci-lint to use, etc.
+
+## golangci-lint configuration
+
+The description of this part of configuration can be found in [golangci-lint doc](https://github.com/golangci/golangci-lint#config-file)
+
+## Service configuration
+
+The service section isn't required in `.golangci.yml` config file, use it only if https://golangci.com can't analyze your repo by default.
+
+`.golangci.yml` example:
+```yaml
+service:
+  project-path: mysite.com/goproject
+  golangci-lint-version: 1.12.x
+  prepare:
+    - make deps
+    - make generate
+```
+
+### How to test
+
+To check the configuration, to check how https://golangci.com works with your repo, run:
+
+```bash
+docker run -v $(pwd):/goapp -e RUN=1 -e REPO=github.com/project/repo golangci/build-runner goenvbuild
+```
+
+### Config directives
+
+1. `project-path` - needed for projects with the primary module path on a custom domain, e.g. `k8s.io/kubernetes`. We try to auto-detect it with the `go.mod` file and looking for import aliases. But if we fail to detect it you can set it by the `project-path` directive.
+2. `golangci-lint-version`: set golangci-lint version to use. The default value is `1.12.x` - it means that we use the latest patch version in `1.12`. You can set values like `1.12.1`, `1.11.x`. It's recommended to set the value to the version you use in CI and locally: otherwise there can be a mismatch between versions: e.g. you can see new issues in https://golangci.com.
+3. `prepare`: the list of shell commands to execute for the project preparation: dependencies fetching, running code generation, etc. Without this directive we try to fetch dependencies:
+  - if the repo has non-empty `vendor` dir we do nothing
+  - otherwise we guess the dependency tool: `dep`, `godep`, `govendor`, `go mod` or `glide`
+  - if we can't fetch dependencies we fallback to `go get`.

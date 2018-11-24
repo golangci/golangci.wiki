@@ -45,6 +45,7 @@ Use your repo's path instead of `github.com/project/repo`. If this run timeouts 
     - parse `go.mod` file
     - search import aliases
     - extract `go_import_path` from `.travis.yml`
+    - extract `package` from `glide.yaml`
 
    Setting this directive often can be useful when you connect forked repos to GolangCI to properly set the project path to the parent repository.
 

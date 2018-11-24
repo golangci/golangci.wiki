@@ -34,7 +34,7 @@ To check the configuration, to check how https://golangci.com works with your re
 docker run --rm -v $(pwd):/goapp -e RUN=1 -e REPO=github.com/project/repo golangci/build-runner goenvbuild
 ```
 
-Use your repo's path instead of `github.com/project/repo`.
+Use your repo's path instead of `github.com/project/repo`. If this run timeouts add `-e TIMEOUT=10m` to the docker command.
 
 
 ### Config directives

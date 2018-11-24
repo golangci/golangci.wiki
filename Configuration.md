@@ -19,7 +19,7 @@ The service section isn't required in `.golangci.yml` config file, use it only i
 `.golangci.yml` example:
 ```yaml
 service:
-  project-path: mysite.com/goproject
+  project-path: mysite.com/goproject # vanity import if needed
   golangci-lint-version: 1.12.x
   prepare:
     - make deps
@@ -39,7 +39,15 @@ Use your repo's path instead of `github.com/project/repo`.
 
 ### Config directives
 
-1. `project-path` - needed for projects with the primary module path on a custom domain, e.g. `k8s.io/kubernetes`. We try to auto-detect it with the `go.mod` file and looking for import aliases. But if we fail to detect it you can set it by the `project-path` directive. Setting this directive often can be useful when you connect forked repos to GolangCI to properly set the project path to the parent repository.
+1. `project-path` - by default the project source code will be placed in `$GOPATH/src/github.com/project/repo`. By if [vanity imports](https://golang.org/cmd/go/#hdr-Remote_import_paths) are necessary you may specify the import path by this directive. For example, the `github.com/kubernetes/kubernetes` project may specify `project-path: k8s.io/kubernetes`.
+
+   Also, even if this option isn't specified we try to auto-detect a vanity import path:
+    - parse `go.mod` file
+    - search import aliases
+    - extract `go_import_path` from `.travis.yml`
+
+   Setting this directive often can be useful when you connect forked repos to GolangCI to properly set the project path to the parent repository.
+
 2. `golangci-lint-version`: set golangci-lint version to use. The default value is `1.12.x` - it means that we use the latest patch version in `1.12`. You can set values like `1.12.1`, `1.11.x`. It's recommended to set the value to the version you use in CI and locally: otherwise there can be a mismatch between versions: e.g. you can see new issues in https://golangci.com.
 3. `prepare`: the list of shell commands to execute for the project preparation: dependencies fetching, running code generation, etc. Without this directive we try to fetch dependencies:
   - if the repo has non-empty `vendor` dir we do nothing

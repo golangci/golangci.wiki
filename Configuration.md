@@ -45,3 +45,24 @@ Use your repo's path instead of `github.com/project/repo`.
   - if the repo has non-empty `vendor` dir we do nothing
   - otherwise we guess the dependency tool: `dep`, `godep`, `govendor`, `go mod` or `glide`
   - if we can't fetch dependencies we fallback to `go get`.
+
+### Examples
+
+Install needed library for `Ullaakut/cameradar` analysis:
+
+```yaml
+service:
+  project-path: github.com/Ullaakut/cameradar
+  prepare:
+    - apt-get update && apt-get install -y libcurl4-gnutls-dev
+    - dep ensure
+```
+
+Run code generation before analysis ([link](https://github.com/fabric8-services/fabric8-auth/blob/master/.golangci.yml)):
+
+```yaml
+service:
+  project-path: github.com/fabric8-services/fabric8-auth
+  prepare:
+    - make deps generate
+```

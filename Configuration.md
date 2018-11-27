@@ -54,6 +54,7 @@ Use your repo's path instead of `github.com/project/repo`. If this run timeouts 
   - if the repo has non-empty `vendor` dir we do nothing
   - otherwise we guess the dependency tool: `dep`, `godep`, `govendor`, `go mod` or `glide`
   - if we can't fetch dependencies we fallback to `go get`.
+  We run commands by `bash -c {command}` inside [`golangci/build-runner`](https://hub.docker.com/r/golangci/build-runner/) docker container.
 
 ### Examples
 

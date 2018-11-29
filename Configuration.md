@@ -56,9 +56,11 @@ Use your repo's path instead of `github.com/project/repo`. If this run timeouts 
 
 ### Examples
 
-Install needed library for `Ullaakut/cameradar` analysis:
+Install needed library for `Ullaakut/cameradar` analysis ([link](https://github.com/Ullaakut/cameradar/blob/master/.golangci.yml)):
 
 ```yaml
+# https://github.com/golangci/golangci/wiki/Configuration
+
 service:
   project-path: github.com/Ullaakut/cameradar
   prepare:
@@ -69,8 +71,20 @@ service:
 Run code generation before analysis ([link](https://github.com/fabric8-services/fabric8-auth/blob/master/.golangci.yml)):
 
 ```yaml
+# https://github.com/golangci/golangci/wiki/Configuration
+
 service:
   project-path: github.com/fabric8-services/fabric8-auth
   prepare:
     - make deps generate
+```
+
+Install `libsecret-1` before analysis ([link](https://github.com/ovh/cds/blob/master/.golangci.yml)):
+
+```yaml
+# https://github.com/golangci/golangci/wiki/Configuration
+
+service:
+  prepare:
+    - apt-get update && apt-get install -y libsecret-1-dev
 ```

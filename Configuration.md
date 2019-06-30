@@ -53,7 +53,7 @@ Use your repo's path instead of `github.com/project/repo`. If this run timeouts 
   - otherwise we guess the dependency tool: `dep`, `godep`, `govendor`, `go mod` or `glide`
   - if we can't fetch dependencies we fallback to `go get`.
   We run commands by `bash -c {command}` inside [`golangci/build-runner`](https://hub.docker.com/r/golangci/build-runner/) docker container.
-4. `suggested-changes`: control whether to enabled suggested changes (automatic fixes). They are enabled by default. To disable them set:
+4. `suggested-changes`: control whether to enable [suggested changes](https://golangci.com/product#automated-code-fixes) (automatic fixes). They are enabled by default. To disable them set:
 ```yaml
 service:
   suggested-changes:

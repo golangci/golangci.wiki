@@ -18,6 +18,9 @@ The service section isn't required in `.golangci.yml` config file, use it only i
 ```yaml
 service:
   project-path: mysite.com/goproject # vanity import path if needed
+  analyzed-paths:
+    - src/...
+    - subdir1/subdir2/...
   golangci-lint-version: 1.12.x
   prepare:
     - make deps
@@ -50,7 +53,7 @@ Use your repo's path instead of `github.com/project/repo`. If this run timeouts 
 2. `golangci-lint-version`: set golangci-lint version to use. The default value is `1.12.x` - it means that we use the latest patch version in `1.12`. You can set values like `1.12.1`, `1.11.x`. It's recommended to set the value to the version you use in CI and locally: otherwise there can be a mismatch between versions: e.g. you can see new issues in https://golangci.com.
 3. `prepare`: the list of shell commands to execute for the project preparation: dependencies fetching, running code generation, etc. Without this directive we try to fetch dependencies:
   - if the repo has non-empty `vendor` dir we do nothing
-  - otherwise we guess the dependency tool: `dep`, `godep`, `govendor`, `go mod` or `glide`
+  - otherwise, we guess the dependency tool: `dep`, `godep`, `govendor`, `go mod` or `glide`
   - if we can't fetch dependencies we fallback to `go get`.
   We run commands by `bash -c {command}` inside [`golangci/build-runner`](https://hub.docker.com/r/golangci/build-runner/) docker container.
 4. `suggested-changes`: control whether to enable [suggested changes](https://golangci.com/product#automated-code-fixes) (automatic fixes). They are enabled by default. To disable them set:
@@ -59,6 +62,7 @@ service:
   suggested-changes:
     disabled: true
 ```
+5. `analyzed-paths`: list of paths to analyze. The default is `./...`. Don't forget to add `/...` suffix to analyze recursively.
 
 ### Examples
 
